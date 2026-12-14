@@ -25,7 +25,11 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(),
   routes,
-  scrollBehavior() {
+  scrollBehavior(to, _from, savedPosition) {
+    // Links like /catering#book jump to that section (offset for the sticky nav);
+    // the browser back button returns to where you were; anything else starts at the top.
+    if (to.hash) return { el: to.hash, top: 96, behavior: "smooth" };
+    if (savedPosition) return savedPosition;
     return { top: 0 };
   },
 });
