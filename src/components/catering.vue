@@ -18,6 +18,12 @@ const youtubeEmbedUrl = computed(() => {
   return m ? `https://www.youtube-nocookie.com/embed/${m[1]}?rel=0` : "";
 });
 
+// "Register" button: scroll straight to the booking form. Done in code rather
+// than relying on the #book link alone, which didn't respond on iPhone Safari.
+function scrollToBooking() {
+  document.getElementById("book")?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 const GALLERY = [
   { imageName: "catering-1", alt: "The Binq team at a catered Chinese New Year event" },
   { imageName: "catering-2", alt: "Guests posing in festive attire at a Binq-catered celebration" },
@@ -41,6 +47,7 @@ const GALLERY = [
         </p>
         <a
           href="#book"
+          @click.prevent="scrollToBooking"
           class="inline-block self-start bg-creamwhitebq text-darkorangebq font-semibold body-font px-8 py-4 rounded-full hover:bg-creamyellowbq transition-colors duration-200"
         >
           Register for Our Catering →
