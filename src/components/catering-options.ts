@@ -23,7 +23,7 @@ export interface CateringPackage {
   name: string;
   price: number;
   pax: PaxRange;
-  serves: string;
+  serves: string[]; // shown as bullet points on the package card
   recommended?: boolean;
   mobileCart: boolean; // true = mobile cart included
 }
@@ -31,22 +31,22 @@ export interface CateringPackage {
 export const PACKAGES: CateringPackage[] = [
   // 50 – 100 guests
   { name: "Intimate Celebration", price: 2000, pax: "50-100", mobileCart: false,
-    serves: "Approx. 120 bowls of bingsu, topped with 3 bingsu toppings of choice" },
+    serves: ["120 bowls of bingsu"] },
   { name: "And the Party Begins!", price: 2000, pax: "50-100", mobileCart: false,
-    serves: "Approx. 100 bowls of bingsu (3 toppings of choice) + 80pcs Mini Croffles" },
+    serves: ["100 bowls of bingsu", "80 pcs of mini croffles"] },
   { name: "Small Crowd, Big Mood", price: 2000, pax: "50-100", mobileCart: false,
-    serves: "Approx. 80 bowls of bingsu (3 toppings of choice) + 150pcs Mini Dubai Chewy Cookie" },
+    serves: ["80 bowls of bingsu", "150 pcs of mini Dubai chewy cookies"] },
   { name: "The Sweet Spot", price: 2000, pax: "50-100", mobileCart: false, recommended: true,
-    serves: "Approx. 80 bowls of bingsu (3 toppings of choice) + 80pcs Mini Croffles + 100pcs Mini Dubai Chewy Cookie" },
+    serves: ["80 bowls of bingsu", "80 pcs of mini croffles", "100 pcs of mini Dubai chewy cookies"] },
   // 100 – 200 guests
   { name: "Big Occasions", price: 2500, pax: "100-200", mobileCart: true, recommended: true,
-    serves: "Approx. 200 bowls of bingsu, topped with 3 bingsu toppings of choice" },
+    serves: ["200 bowls of bingsu"] },
   { name: "We're Celebrating!", price: 2500, pax: "100-200", mobileCart: true,
-    serves: "Approx. 180 bowls of bingsu (3 toppings of choice) + 80pcs Mini Croffles" },
+    serves: ["180 bowls of bingsu", "80 pcs of mini croffles"] },
   { name: "The More the Merrier!", price: 2500, pax: "100-200", mobileCart: true,
-    serves: "Approx. 170 bowls of bingsu (3 toppings of choice) + 100pcs Mini Dubai Chewy Cookie" },
+    serves: ["170 bowls of bingsu", "100 pcs of mini Dubai chewy cookies"] },
   { name: "It's a Full House!", price: 2500, pax: "100-200", mobileCart: true, recommended: true,
-    serves: "Approx. 150 bowls of bingsu (3 toppings of choice) + 80pcs Mini Croffles + 100pcs Mini Dubai Chewy Cookie" },
+    serves: ["150 bowls of bingsu", "80 pcs of mini croffles", "100 pcs of mini Dubai chewy cookies"] },
 ];
 
 // Lists below match Rainey's Microsoft Form (Dec 2026).
