@@ -322,7 +322,9 @@ const chipClass = (on: boolean) =>
               </div>
               <div class="p-4 flex flex-col gap-2 text-sm flex-1">
                 <p class="header-font font-bold text-xl leading-tight">{{ p.name }}</p>
-                <p>{{ p.serves }}</p>
+                <ul class="list-disc pl-5 space-y-0.5">
+                  <li v-for="item in p.serves" :key="item">{{ item }}</li>
+                </ul>
                 <p v-if="form.packageName === p.name" class="font-bold mt-auto pt-1">✓ Selected</p>
               </div>
             </button>
