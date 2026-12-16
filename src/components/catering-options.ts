@@ -33,20 +33,20 @@ export const PACKAGES: CateringPackage[] = [
   { name: "Intimate Celebration", price: 2000, pax: "50-100", mobileCart: false,
     serves: "Approx. 120 bowls of bingsu, topped with 3 bingsu toppings of choice" },
   { name: "And the Party Begins!", price: 2000, pax: "50-100", mobileCart: false,
-    serves: "Approx. 100 bowls of bingsu (3 toppings of choice) + 100pcs croffle" },
+    serves: "Approx. 100 bowls of bingsu (3 toppings of choice) + 80pcs Mini Croffles" },
   { name: "Small Crowd, Big Mood", price: 2000, pax: "50-100", mobileCart: false,
     serves: "Approx. 80 bowls of bingsu (3 toppings of choice) + 150pcs Mini Dubai Chewy Cookie" },
   { name: "The Sweet Spot", price: 2000, pax: "50-100", mobileCart: false, recommended: true,
-    serves: "Approx. 80 bowls of bingsu (3 toppings of choice) + 100pcs Mini Croffles + 100pcs Mini Dubai Chewy Cookie" },
+    serves: "Approx. 80 bowls of bingsu (3 toppings of choice) + 80pcs Mini Croffles + 100pcs Mini Dubai Chewy Cookie" },
   // 100 – 200 guests
   { name: "Big Occasions", price: 2500, pax: "100-200", mobileCart: true, recommended: true,
     serves: "Approx. 200 bowls of bingsu, topped with 3 bingsu toppings of choice" },
   { name: "We're Celebrating!", price: 2500, pax: "100-200", mobileCart: true,
-    serves: "Approx. 180 bowls of bingsu (3 toppings of choice) + 100pcs croffle" },
+    serves: "Approx. 180 bowls of bingsu (3 toppings of choice) + 80pcs Mini Croffles" },
   { name: "The More the Merrier!", price: 2500, pax: "100-200", mobileCart: true,
     serves: "Approx. 170 bowls of bingsu (3 toppings of choice) + 100pcs Mini Dubai Chewy Cookie" },
   { name: "It's a Full House!", price: 2500, pax: "100-200", mobileCart: true, recommended: true,
-    serves: "Approx. 150 bowls of bingsu (3 toppings of choice) + 100pcs Mini Croffles + 100pcs Mini Dubai Chewy Cookie" },
+    serves: "Approx. 150 bowls of bingsu (3 toppings of choice) + 80pcs Mini Croffles + 100pcs Mini Dubai Chewy Cookie" },
 ];
 
 // Lists below match Rainey's Microsoft Form (Dec 2026).
