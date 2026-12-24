@@ -304,7 +304,7 @@ const chipClass = (on: boolean) =>
           <p :class="labelClass">Pick a package *</p>
           <p class="text-sm opacity-90 pb-3">
             Every package includes: {{ PACKAGE_INCLUDES.join(", ") }}.
-            <span class="font-semibold">{{ visiblePackages[0].mobileCart ? "Mobile cart included." : "Mobile cart not included." }}</span>
+            <span class="font-semibold">{{ visiblePackages[0].mobileCart ? "Mobile cart included (first come, first served)." : "Mobile cart not included." }}</span>
           </p>
           <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4 sm:gap-4">
             <button
