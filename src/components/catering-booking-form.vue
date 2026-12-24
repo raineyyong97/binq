@@ -2,6 +2,7 @@
 // Catering booking form. Questions follow Binq's Microsoft Form (Dec 2026),
 // with the old "Number of Bowls" question replaced by the package picker.
 import { computed, reactive, ref, watch } from "vue";
+import PackageCard from "@/components/package-card.vue";
 import {
   CATERING_EMAIL,
   EVENT_TYPES,
@@ -313,20 +314,10 @@ const chipClass = (on: boolean) =>
               type="button"
               @click="form.packageName = p.name"
               :aria-pressed="form.packageName === p.name"
-              class="text-left rounded-2xl bg-creamwhitebq text-darkorangebq overflow-hidden border-4 transition-colors flex flex-col"
+              class="rounded-2xl border-4 transition-colors"
               :class="form.packageName === p.name ? 'border-creamyellowbq shadow-xl' : 'border-transparent opacity-90 hover:opacity-100'"
             >
-              <div class="flex items-center justify-between gap-2 px-4 py-2 bg-dullorangebq text-creamwhitebq">
-                <span class="font-bold text-lg">{{ formatRM(p.price) }}</span>
-                <span v-if="p.recommended" class="whitespace-nowrap text-[10px] font-bold uppercase tracking-wide bg-creamwhitebq text-orangebq rounded-full px-2 py-0.5">★ Recommended</span>
-              </div>
-              <div class="p-4 flex flex-col gap-2 text-sm flex-1">
-                <p class="header-font font-bold text-xl leading-tight">{{ p.name }}</p>
-                <ul class="list-disc pl-5 space-y-0.5">
-                  <li v-for="item in p.serves" :key="item">{{ item }}</li>
-                </ul>
-                <p v-if="form.packageName === p.name" class="font-bold mt-auto pt-1">✓ Selected</p>
-              </div>
+              <PackageCard :pkg="p" :selected="form.packageName === p.name" />
             </button>
           </div>
         </div>
