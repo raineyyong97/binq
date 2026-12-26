@@ -1,13 +1,24 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { getImageUrl } from "@/util/image";
+import { ref } from "vue";
 import CateringBookingForm from "@/components/catering-booking-form.vue";
+import PackageCard from "@/components/package-card.vue";
 import {
   CATERING_VIDEO_MP4,
   CATERING_VIDEO_YOUTUBE_URL,
   FLAVOURS,
+  PACKAGE_INCLUDES,
+  PACKAGES,
   TOPPINGS,
 } from "@/components/catering-options";
+
+// Step 2: the package list stays hidden until the visitor taps "Choose Your Package".
+const showPackages = ref(false);
+const PACKAGE_GROUPS = [
+  { label: "50 – 100 pax", cart: "Mobile cart not included.", packages: PACKAGES.filter((p) => p.pax === "50-100") },
+  { label: "100 – 200 pax", cart: "Mobile cart included (first come, first served).", packages: PACKAGES.filter((p) => p.pax === "100-200") },
+];
 
 // Turns any normal YouTube link (youtu.be/ID, youtube.com/watch?v=ID,
 // youtube.com/shorts/ID) into the embeddable form.
@@ -77,7 +88,7 @@ const GALLERY = [
       </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 body-font">
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8 body-font">
       <div class="bg-darkorangebq rounded-2xl p-8">
         <p class="font-semibold text-2xl xl:text-3xl pb-4 header-font">
           Step 1 — Choose Your Number of Pax
@@ -87,9 +98,26 @@ const GALLERY = [
         <p class="font-semibold pb-2">More than 200 pax</p>
       </div>
 
+      <button
+        type="button"
+        @click="showPackages = !showPackages"
+        :aria-expanded="showPackages"
+        aria-controls="all-packages"
+        class="bg-darkorangebq rounded-2xl p-8 text-left flex flex-col border-4 transition-colors"
+        :class="showPackages ? 'border-creamyellowbq' : 'border-darkorangebq hover:border-creamwhitebq/50'"
+      >
+        <p class="font-semibold text-2xl xl:text-3xl pb-4 header-font">
+          Step 2 — Choose Your Package
+        </p>
+        <p class="leading-relaxed pb-6">4 packages for 50 – 100 pax and 4 packages for 100 – 200 pax.</p>
+        <span class="mt-auto self-start bg-creamwhitebq text-darkorangebq font-semibold rounded-full px-5 py-2 text-sm">
+          {{ showPackages ? "Hide packages ↑" : "See all packages ↓" }}
+        </span>
+      </button>
+
       <div class="bg-darkorangebq rounded-2xl p-8">
         <p class="font-semibold text-2xl xl:text-3xl pb-4 header-font">
-          Step 2 — Choose 1 Flavour
+          Step 3 — Choose 1 Flavour
         </p>
         <p class="leading-relaxed">{{ FLAVOURS.join(" · ") }}</p>
         <p class="text-sm opacity-80 pt-3">Add a 2nd flavour for RM250. Tiramisu has an extra charge.</p>
@@ -97,12 +125,31 @@ const GALLERY = [
 
       <div class="bg-darkorangebq rounded-2xl p-8">
         <p class="font-semibold text-2xl xl:text-3xl pb-4 header-font">
-          Step 3 — Choose 3 Toppings
+          Step 4 — Choose 3 Toppings
         </p>
         <p class="leading-relaxed">{{ TOPPINGS.join(" · ") }}</p>
         <p class="text-sm opacity-80 pt-3">Extra toppings RM100 each.</p>
       </div>
     </div>
+
+    <!-- Step 2 package list: opens when "Choose Your Package" is tapped -->
+    <section v-if="showPackages" id="all-packages" class="pt-12 body-font">
+      <p class="opacity-90 pb-8">Every package includes: {{ PACKAGE_INCLUDES.join(", ") }}.</p>
+      <div v-for="group in PACKAGE_GROUPS" :key="group.label" class="pb-10">
+        <h3 class="header-font font-semibold text-2xl xl:text-3xl">{{ group.label }}</h3>
+        <p class="text-sm font-semibold opacity-90 pt-1 pb-4">{{ group.cart }}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <PackageCard v-for="p in group.packages" :key="p.name" :pkg="p" />
+        </div>
+      </div>
+      <a
+        href="#book"
+        @click.prevent="scrollToBooking"
+        class="inline-block bg-creamwhitebq text-darkorangebq font-semibold px-8 py-4 rounded-full hover:bg-creamyellowbq transition-colors duration-200"
+      >
+        Book a Package →
+      </a>
+    </section>
 
     <p class="body-font text-lg xl:text-xl tracking-wide pt-12 text-center opacity-90">
       Perfect for corporate events, weddings, and celebrations. Reach out for
