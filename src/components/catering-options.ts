@@ -14,9 +14,9 @@ export const PAX_RANGES: { id: PaxRange; label: string }[] = [
 
 export const PACKAGE_INCLUDES = [
   "Live Bingsu Station",
-  "2 Servers",
+  "2 Service Crew (a 3rd on request)",
   "3 Hours of service",
-  "Transportation surcharges (varies on location)",
+  "Free transport to selected Klang Valley areas (RM200 flat rate outside these areas)",
 ];
 
 export interface CateringPackage {
@@ -111,4 +111,7 @@ export const CATERING_VIDEO_MP4 = "";
 // If HelloPagi can't be reached, Submit falls back to opening the customer's
 // email app, so no enquiry is lost. Set to "" to always use email.
 export const CATERING_ENQUIRY_URL = "https://hellopagi.com/webhook/catering-enquiry/binq";
+// Catering WhatsApp (shown in the FAQ as a tap-to-chat link).
+export const CATERING_WHATSAPP = "012-308 0806";
+export const CATERING_WHATSAPP_URL = "https://wa.me/60123080806";
 export const CATERING_EMAIL = "binqdessert@gmail.com";
