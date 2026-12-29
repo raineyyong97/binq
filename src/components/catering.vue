@@ -5,7 +5,6 @@ import { ref } from "vue";
 import CateringBookingForm from "@/components/catering-booking-form.vue";
 import CateringFaq from "@/components/catering-faq.vue";
 import PackageCard from "@/components/package-card.vue";
-import PackageCard from "@/components/package-card.vue";
 import {
   CATERING_VIDEO_MP4,
   CATERING_VIDEO_YOUTUBE_URL,
